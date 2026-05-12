@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg-base: var(--bg-base);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-display: var(--font-display), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-ui: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Light mode — "Daybreak" */
+    --bg-base: #F4EFE6;
+    --bg-raised: #FBF8F1;
+    --bg-sunken: #EAE3D5;
+    --ink-primary: #1C1A14;
+    --ink-secondary: #5C5644;
+    --ink-tertiary: #8B8470;
+    --line: #D9D2BE;
+    --accent: #B8472C;
+    --accent-soft: #E8C9B8;
+  }
+
+  [data-theme="dusk"],
+  [data-theme="dark"] {
+    /* Dark mode — "Dusk" */
+    --bg-base: #1A1814;
+    --bg-raised: #242018;
+    --bg-sunken: #14110D;
+    --ink-primary: #F2EDE0;
+    --ink-secondary: #A8A08C;
+    --ink-tertiary: #6B6555;
+    --line: #2F2A20;
+    --accent: #D4673E;
+    --accent-soft: #3A1F12;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    background-color: var(--bg-base);
+    color: var(--ink-primary);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--ink-primary);
+  }
+}
+
+@layer utilities {
+  .text-display-xl {
+    font-size: 96px;
+    line-height: 100px;
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .text-display-lg {
+    font-size: 64px;
+    line-height: 68px;
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .text-display-md {
+    font-size: 40px;
+    line-height: 44px;
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .text-heading {
+    font-size: 24px;
+    line-height: 32px;
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .text-body-lg {
+    font-size: 17px;
+    line-height: 28px;
+    font-family: var(--font-ui);
+    letter-spacing: -0.005em;
+  }
+  .text-body {
+    font-size: 15px;
+    line-height: 24px;
+    font-family: var(--font-ui);
+    letter-spacing: -0.005em;
+  }
+  .text-caption {
+    font-size: 13px;
+    line-height: 18px;
+    font-family: var(--font-ui);
+  }
+  .text-caption-caps {
+    font-size: 13px;
+    line-height: 18px;
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .text-mono {
+    font-size: 12px;
+    line-height: 16px;
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
 }
