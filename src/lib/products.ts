@@ -34,7 +34,7 @@ export const products: Product[] = [
     composition: "100% Heavy Cotton. Hand-embroidered.",
     madeIn: "Made in Lagos.",
     images: [
-      "https://images.pexels.com/photos/33670126/pexels-photo-33670126.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/8526759/pexels-photo-8526759.jpeg?auto=compress&cs=tinysrgb&w=800",
     ],
     sizes: ["S", "M", "L", "XL"],
   },
@@ -153,7 +153,7 @@ export const products: Product[] = [
     composition: "Hand-woven Aso-Oke, Vegetable-tanned Leather.",
     madeIn: "Made in Lagos.",
     images: [
-      "https://images.pexels.com/photos/17930310/pexels-photo-17930310.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/9511807/pexels-photo-9511807.jpeg?auto=compress&cs=tinysrgb&w=800",
     ],
     sizes: ["OS"],
   },
@@ -187,7 +187,7 @@ export const products: Product[] = [
     composition: "Full-grain Leather, Cork-rubber Sole.",
     madeIn: "Made in Lagos.",
     images: [
-      "https://images.pexels.com/photos/17994477/pexels-photo-17994477.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/2961991/pexels-photo-2961991.jpeg?auto=compress&cs=tinysrgb&w=800",
     ],
     sizes: ["38", "39", "40", "41", "42", "43", "44", "45"],
   },
@@ -204,7 +204,7 @@ export const products: Product[] = [
     composition: "Hand-woven Cotton-Silk Blend.",
     madeIn: "Made in Lagos.",
     images: [
-      "https://images.pexels.com/photos/32801607/pexels-photo-32801607.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/12946914/pexels-photo-12946914.jpeg?auto=compress&cs=tinysrgb&w=800",
     ],
     sizes: ["OS"],
   },
@@ -221,7 +221,7 @@ export const products: Product[] = [
     composition: "100% Merino Wool (320gsm).",
     madeIn: "Made in Lagos.",
     images: [
-      "https://images.pexels.com/photos/36838303/pexels-photo-36838303.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "https://images.pexels.com/photos/3171641/pexels-photo-3171641.jpeg?auto=compress&cs=tinysrgb&w=800",
     ],
     sizes: ["XS", "S", "M", "L", "XL"],
   },

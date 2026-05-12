@@ -53,7 +53,7 @@ export default function LookbookPage() {
 
         {/* Spread 3 — Full bleed, men in Agbada at golden hour */}
         <FullBleedSpread
-          src="https://images.pexels.com/photos/33516897/pexels-photo-33516897.jpeg?auto=compress&cs=tinysrgb&w=2000"
+          src="https://images.pexels.com/photos/31810001/pexels-photo-31810001.jpeg?auto=compress&cs=tinysrgb&w=1200"
           caption="Weight where it matters. Restraint where it doesn't."
         />
 
@@ -74,7 +74,7 @@ function FullBleedSpread({ src, caption }: { src: string; caption: string }) {
   return (
     <section ref={containerRef} className="relative h-[120vh] w-full overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0 h-[140%] -top-[20%]">
-        <Image src={src} alt="Lookbook Spread" fill className="object-cover" />
+        <Image src={src} alt="Lookbook Spread" fill priority className="object-cover" />
       </motion.div>
       <div className="absolute inset-0 bg-ink-primary/20" />
       <div className="absolute bottom-12 left-12 md:left-24 text-white max-w-sm">
