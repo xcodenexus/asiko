@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { products, type Product } from "@/lib/products";
+import { products } from "@/lib/products";
 import { ProductCard } from "@/components/shop/ProductCard";
 
 type Category = "All" | "outerwear" | "tops" | "bottoms" | "accessories";

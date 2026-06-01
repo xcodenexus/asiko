@@ -2,14 +2,10 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function ConfirmedPage() {
-  const [orderNumber, setOrderNumber] = useState("AS-……");
-
-  useEffect(() => {
-    setOrderNumber("AS-" + Math.floor(100000 + Math.random() * 900000));
-  }, []);
+  const [orderNumber] = useState(() => "AS-" + Math.floor(100000 + Math.random() * 900000));
 
   return (
     <div className="max-w-screen-2xl mx-auto px-6 h-[80vh] flex flex-col items-center justify-center text-center">
@@ -40,10 +36,10 @@ export default function ConfirmedPage() {
         
         <div className="space-y-4">
           <p className="text-body-lg text-ink-secondary">
-            Order confirmed. We'll be in touch when it ships.
+            Order confirmed. We&apos;ll be in touch when it ships.
           </p>
           <p className="text-mono text-ink-tertiary">
-            Order Reference: {orderNumber}
+            Order Reference: {orderNumber || "PENDING"}
           </p>
         </div>
 

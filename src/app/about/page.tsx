@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 export default function AboutPage() {
   return (
@@ -24,7 +23,7 @@ export default function AboutPage() {
         <div className="space-y-8">
           <h2 className="text-caption-caps text-ink-tertiary tracking-[0.2em] uppercase">Philosophy</h2>
           <p className="text-display-md text-ink-primary italic">
-            "Time is not a line, but a series of moments that choose us."
+            &ldquo;Time is not a line, but a series of moments that choose us.&rdquo;
           </p>
         </div>
 

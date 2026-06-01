@@ -10,7 +10,7 @@ export default function Home() {
       <Manifesto />
       
       {/* Newsletter / CTA Section before footer */}
-      <section className="py-48 flex flex-col items-center text-center px-6">
+      <section className="py-64 flex flex-col items-center text-center px-6 bg-bg-base">
         <h2 className="text-display-md mb-8">Ready for the next àsìkò?</h2>
         <p className="text-body text-ink-secondary mb-12 max-w-md">
           Our drops are limited. Our moments are singular. Be notified when the next one arrives.

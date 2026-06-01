@@ -62,22 +62,25 @@
 
 @layer utilities {
   .text-display-xl {
-    font-size: 96px;
-    line-height: 100px;
+    font-size: clamp(80px, 10vw, 120px);
+    line-height: 0.95;
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.04em;
+    font-weight: 300;
   }
   .text-display-lg {
-    font-size: 64px;
-    line-height: 68px;
+    font-size: clamp(48px, 6vw, 72px);
+    line-height: 1;
     font-family: var(--font-display);
     letter-spacing: -0.03em;
+    font-weight: 300;
   }
   .text-display-md {
-    font-size: 40px;
-    line-height: 44px;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
+    font-weight: 300;
   }
   .text-heading {
     font-size: 24px;

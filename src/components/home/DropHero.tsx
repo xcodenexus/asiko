@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
+import gsap from "gsap";
 
 export function DropHero() {
+  const containerRef = useRef<HTMLElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+
   const [timeLeft, setTimeLeft] = useState({
     days: 14,
     hours: 0,
@@ -12,6 +17,41 @@ export function DropHero() {
   });
 
   useEffect(() => {
+    // GSAP Animations
+    const ctx = gsap.context(() => {
+      // Entrance Animation
+      const tl = gsap.timeline({ defaults: { ease: "power4.out", duration: 1.5 } });
+
+      tl.from(imageRef.current, {
+        scale: 1.2,
+        duration: 2,
+      }, 0);
+
+      tl.from(".hero-content > *", {
+        y: 40,
+        opacity: 0,
+        stagger: 0.15,
+      }, 0.5);
+
+      // Mouse Parallax
+      const handleMouseMove = (e: MouseEvent) => {
+        const { clientX, clientY } = e;
+        const xPos = (clientX / window.innerWidth - 0.5) * 40;
+        const yPos = (clientY / window.innerHeight - 0.5) * 40;
+
+        gsap.to(imageRef.current, {
+          x: xPos,
+          y: yPos,
+          duration: 1,
+          ease: "power2.out",
+        });
+      };
+
+      window.addEventListener("mousemove", handleMouseMove);
+      return () => window.removeEventListener("mousemove", handleMouseMove);
+    }, containerRef);
+
+    // Countdown Logic
     const target = Date.now() + 14 * 24 * 60 * 60 * 1000;
 
     const updateCountdown = () => {
@@ -26,18 +66,26 @@ export function DropHero() {
 
     updateCountdown();
     const timer = setInterval(updateCountdown, 1000);
-    return () => clearInterval(timer);
+
+    return () => {
+      clearInterval(timer);
+      ctx.revert();
+    };
   }, []);
 
   return (
-    <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+    <section
+      ref={containerRef}
+      className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden"
+    >
       {/* Background Image with Grain Overlay */}
-      <div className="absolute inset-0 z-0">
+      <div ref={imageRef} className="absolute inset-0 z-0 scale-110">
         <Image
           src="https://images.pexels.com/photos/30075301/pexels-photo-30075301.jpeg?auto=compress&cs=tinysrgb&w=2000"
           alt="Drop 03 Editorial — The Arrival"
           fill
           priority
+          sizes="100vw"
           className="object-cover desaturate-[0.1] contrast-[1.1] brightness-[0.8]"
         />
         <div className="absolute inset-0 bg-ink-primary/20 mix-blend-multiply" />
@@ -46,12 +94,15 @@ export function DropHero() {
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10 flex flex-col items-center text-center text-white">
+      <div
+        ref={contentRef}
+        className="hero-content relative z-10 flex flex-col items-center text-center text-white"
+      >
         <h1 className="text-display-xl drop-shadow-sm mb-4">ÀSÌKÒ</h1>
         <p className="text-caption-caps tracking-[0.2em] mb-12">Drop 03 — Harmattan</p>
         
         {/* Countdown */}
-        <div className="flex gap-8 md:gap-12 text-display-md md:text-display-lg font-mono">
+        <div className="flex gap-8 md:gap-12 text-display-md md:text-display-lg font-mono mb-8">
           <TimeUnit value={timeLeft.days} label="days" />
           <span className="opacity-50">:</span>
           <TimeUnit value={timeLeft.hours} label="hours" />
