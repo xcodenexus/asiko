@@ -20,7 +20,7 @@ export function Footer() {
           {/* Left Column */}
           <div className="flex flex-col gap-4">
             <h2 className="text-display-md leading-none">ÀSÌKÒ</h2>
-            <p className="text-caption text-ink-tertiary">Made in Lagos.<br/>Made when it's time.</p>
+            <p className="text-caption text-ink-tertiary">Made in Lagos.<br/>Made when it&apos;s time.</p>
           </div>
 
           {/* Middle Column */}
@@ -40,7 +40,7 @@ export function Footer() {
             <h3 className="text-caption-caps text-ink-tertiary mb-2">Newsletter</h3>
             {subscribed ? (
               <p className="text-body-lg text-ink-primary">
-                Told. We'll let you know when it's time.
+                Told. We&apos;ll let you know when it&apos;s time.
               </p>
             ) : (
               <form onSubmit={handleSubscribe} className="flex flex-col gap-4">
@@ -48,7 +48,7 @@ export function Footer() {
                   <input
                     type="email"
                     required
-                    placeholder="Be told when it's time"
+                    placeholder="Be told when it&apos;s time"
                     className="w-full bg-transparent border-b border-ink-primary py-3 pr-10 outline-none placeholder:text-ink-tertiary text-body rounded-none focus:border-accent transition-colors"
                   />
                   <button 

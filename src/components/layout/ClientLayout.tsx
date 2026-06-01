@@ -8,6 +8,14 @@ import { CartDrawer } from "@/components/layout/CartDrawer";
 import { CustomCursor } from "@/components/common/CustomCursor";
 import { PageTransition } from "@/components/common/PageTransition";
 import { LoadingTicking } from "@/components/common/LoadingTicking";
+import { ReactLenis } from "lenis/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// Register GSAP plugins globally
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
@@ -24,14 +32,16 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       enableSystem
       disableTransitionOnChange
     >
-      {loading && <LoadingTicking />}
-      <CustomCursor />
-      <Header />
-      <CartDrawer />
-      <main className="min-h-screen pt-20">
-        <PageTransition>{children}</PageTransition>
-      </main>
-      <Footer />
+      <ReactLenis root>
+        {loading && <LoadingTicking />}
+        <CustomCursor />
+        <Header />
+        <CartDrawer />
+        <main className="min-h-screen pt-20">
+          <PageTransition>{children}</PageTransition>
+        </main>
+        <Footer />
+      </ReactLenis>
     </ThemeProvider>
   );
 }

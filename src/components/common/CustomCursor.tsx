@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useSpring, useMotionValue } from "framer-motion";
+import { motion, useSpring, useMotionValue, AnimatePresence } from "framer-motion";
 
 export function CustomCursor() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [cursorState, setCursorState] = useState<"default" | "hover" | "view">("default");
+  const [cursorText, setCursorText] = useState("");
+
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springConfig = { damping: 25, stiffness: 250 };
+  const springConfig = { damping: 30, stiffness: 300 };
   const springX = useSpring(cursorX, springConfig);
   const springY = useSpring(cursorY, springConfig);
 
@@ -18,33 +20,37 @@ export function CustomCursor() {
       cursorY.set(e.clientY);
     };
 
-    const handleHoverStart = (e: MouseEvent) => {
+    const handleHover = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      if (
-        target.tagName === "BUTTON" ||
-        target.tagName === "A" ||
-        target.closest("button") ||
-        target.closest("a") ||
-        target.classList.contains("cursor-pointer")
-      ) {
-        setIsHovered(true);
+      const hoverable = target.closest("a, button, [data-cursor]");
+
+      if (hoverable) {
+        const customType = hoverable.getAttribute("data-cursor");
+        if (customType === "VIEW") {
+          setCursorState("view");
+          setCursorText("VIEW");
+        } else {
+          setCursorState("hover");
+          setCursorText("");
+        }
       } else {
-        setIsHovered(false);
+        setCursorState("default");
+        setCursorText("");
       }
     };
 
     window.addEventListener("mousemove", moveCursor);
-    window.addEventListener("mouseover", handleHoverStart);
+    window.addEventListener("mouseover", handleHover);
 
     return () => {
       window.removeEventListener("mousemove", moveCursor);
-      window.removeEventListener("mouseover", handleHoverStart);
+      window.removeEventListener("mouseover", handleHover);
     };
   }, [cursorX, cursorY]);
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-8 h-8 rounded-full border border-ink-primary pointer-events-none z-[9999] hidden md:flex items-center justify-center mix-blend-difference"
+      className="fixed top-0 left-0 pointer-events-none z-[9999] hidden md:flex items-center justify-center rounded-full mix-blend-difference"
       style={{
         x: springX,
         y: springY,
@@ -52,14 +58,28 @@ export function CustomCursor() {
         translateY: "-50%",
       }}
       animate={{
-        scale: isHovered ? 2 : 1,
-        backgroundColor: isHovered ? "rgba(255, 255, 255, 1)" : "rgba(255, 255, 255, 0)",
+        width: cursorState === "view" ? 80 : cursorState === "hover" ? 40 : 12,
+        height: cursorState === "view" ? 80 : cursorState === "hover" ? 40 : 12,
+        backgroundColor: cursorState === "default" ? "white" : "white",
       }}
     >
-      <motion.div 
-        animate={{ scale: isHovered ? 0 : 1 }}
-        className="w-1 h-1 bg-ink-primary rounded-full" 
-      />
+      <AnimatePresence mode="wait">
+        {cursorState === "view" && (
+          <motion.span
+            key="view-text"
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.5 }}
+            className="text-[10px] font-bold tracking-widest text-black"
+          >
+            {cursorText}
+          </motion.span>
+        )}
+      </AnimatePresence>
+
+      {cursorState === "default" && (
+        <div className="w-1 h-1 bg-black rounded-full" />
+      )}
     </motion.div>
   );
 }

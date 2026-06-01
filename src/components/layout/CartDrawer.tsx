@@ -12,7 +12,14 @@ export function CartDrawer() {
   const subtotal = items.reduce((acc, item) => acc + item.price * item.quantity, 0);
 
   // Global timer for the "In your bag for..." logic
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    if (now === null) {
+      const timer = setTimeout(() => setNow(Date.now()), 0);
+      return () => clearTimeout(timer);
+    }
+  }, [now]);
+
   useEffect(() => {
     if (isOpen) {
       const interval = setInterval(() => setNow(Date.now()), 60000); // Update every minute
@@ -21,6 +28,7 @@ export function CartDrawer() {
   }, [isOpen]);
 
   const formatTimeHeld = (addedAt: number) => {
+    if (!now) return "0h 0m";
     const diffMs = now - addedAt;
     const diffMins = Math.floor(diffMs / 60000);
     const h = Math.floor(diffMins / 60);

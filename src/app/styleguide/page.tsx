@@ -10,10 +10,11 @@ export default function StyleguidePage() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(timer);
   }, []);
 
-  if (!mounted) return null;
+  if (!mounted) return <div className="min-h-screen bg-bg-base" />;
 
   return (
     <div className="min-h-screen p-8 md:p-16 lg:p-24 max-w-7xl mx-auto space-y-32">
@@ -50,11 +51,11 @@ export default function StyleguidePage() {
           <ColorSwatch name="Background Base" variable="--color-bg-base" hex="bg-bg-base" border />
           <ColorSwatch name="Background Raised" variable="--color-bg-raised" hex="bg-bg-raised" border />
           <ColorSwatch name="Background Sunken" variable="--color-bg-sunken" hex="bg-bg-sunken" border />
-          <ColorSwatch name="Ink Primary" variable="--color-ink-primary" hex="bg-ink-primary" textInvert />
-          <ColorSwatch name="Ink Secondary" variable="--color-ink-secondary" hex="bg-ink-secondary" textInvert />
-          <ColorSwatch name="Ink Tertiary" variable="--color-ink-tertiary" hex="bg-ink-tertiary" textInvert />
+          <ColorSwatch name="Ink Primary" variable="--color-ink-primary" hex="bg-ink-primary" />
+          <ColorSwatch name="Ink Secondary" variable="--color-ink-secondary" hex="bg-ink-secondary" />
+          <ColorSwatch name="Ink Tertiary" variable="--color-ink-tertiary" hex="bg-ink-tertiary" />
           <ColorSwatch name="Line" variable="--color-line" hex="bg-line" border />
-          <ColorSwatch name="Accent (Terracotta)" variable="--color-accent" hex="bg-accent" textInvert />
+          <ColorSwatch name="Accent (Terracotta)" variable="--color-accent" hex="bg-accent" />
           <ColorSwatch name="Accent Soft" variable="--color-accent-soft" hex="bg-accent-soft" border />
         </div>
       </section>
@@ -148,7 +149,7 @@ export default function StyleguidePage() {
   );
 }
 
-function ColorSwatch({ name, variable, hex, textInvert, border }: { name: string, variable: string, hex: string, textInvert?: boolean, border?: boolean }) {
+function ColorSwatch({ name, variable, hex, border }: { name: string, variable: string, hex: string, border?: boolean }) {
   return (
     <div className="space-y-3">
       <div className={`aspect-video w-full ${hex} ${border ? 'border border-line' : ''} rounded-sm flex items-end p-3`}>

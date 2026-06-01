@@ -20,9 +20,11 @@ export function Header() {
   }, []);
 
   // Close mobile menu on route change
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
     setMobileMenuOpen(false);
-  }, [pathname]);
+    setPrevPathname(pathname);
+  }
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
